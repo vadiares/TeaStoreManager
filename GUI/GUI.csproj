@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <RootNamespace>GUI</RootNamespace>
+    <AssemblyName>QuanLyTra</AssemblyName>
+    <ApplicationHighDpiMode>SystemAware</ApplicationHighDpiMode>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\BUS\BUS.csproj" />
+    <ProjectReference Include="..\DTO\DTO.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- ReportViewer cho .NET 8 (bản cộng đồng, MIT) - dùng để xem/in báo cáo RDLC -->
+    <PackageReference Include="ReportViewerCore.WinForms" Version="15.1.33" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Mẫu hóa đơn: mở bằng Visual Studio (cần extension "Microsoft RDLC Report Designer") để chỉnh -->
+    <EmbeddedResource Include="Reports\HoaDon.rdlc" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Chuỗi kết nối: sửa trong file này sau khi build (nằm cạnh file .exe) -->
+    <None Update="appsettings.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>
